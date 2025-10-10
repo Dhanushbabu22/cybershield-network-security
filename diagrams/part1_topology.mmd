@@ -1,0 +1,17 @@
+flowchart LR
+  Internet((Internet)) --> Edge[Edge Router/Firewall]
+  Edge --> DMZ[(DMZ VLAN: Web/Reverse Proxy)]
+  Edge --> Core[Core L3 Switch]
+  Core --> SV[(Server VLAN)]
+  Core --> FAC[(Faculty VLAN)]
+  Core --> STU[(Student VLAN)]
+  Core --> LAB[(Lab VLAN)]
+  Core --> GUEST[(Guest VLAN - NAT only)]
+  FAC --- AP1[(APs - Faculty SSID 802.1X)]
+  STU --- AP2[(APs - Student SSID PSK + Client Isolation)]
+  GUEST --- AP3[(APs - Guest Captive Portal)]
+  SV --> AUTH[(RADIUS/LDAP)]
+  SV --> DNS[(Internal DNS/DHCP)]
+  style GUEST fill:#fff,stroke:#333,stroke-dasharray: 5 5
+  classDef zone fill:#eef,stroke:#336
+  class FAC,STU,LAB,SV,DMZ,Core zone

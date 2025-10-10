@@ -1,0 +1,3 @@
+{"rule_id":"excessive_blocks","when":"count(denies) over 10m by user >= 5","action":"email:it@college","severity":"medium"}
+{"rule_id":"vpn_app_detected","when":"app in ['openvpn','psiphon','wireguard'] on students","action":"ticket:JIRA-NETSEC","severity":"high"}
+{"rule_id":"auth_failures","when":"failed_logins >= 5 in 10m from same IP","action":"lock_account + notify","severity":"high"}

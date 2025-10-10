@@ -1,0 +1,10 @@
+flowchart LR
+  UserHome((Faculty @ Home)) -- VPN --> VPNGW[VPN Gateway (ASA/IOS)]
+  VPNGW --> Core[Core L3]
+  Core --> SV[(Server VLAN)]
+  Core --> FAC[(Faculty VLAN)]
+  Core --> ADM[(Admin VLAN)]
+  VPNGW --> AAA[(RADIUS/LDAP + MFA)]
+  Internet((Internet)) --> VPNGW
+  classDef zone fill:#eef,stroke:#336
+  class SV,FAC,ADM zone

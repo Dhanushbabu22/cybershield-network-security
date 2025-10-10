@@ -1,0 +1,34 @@
+defaults:
+  block_categories:
+    - malware
+    - phishing
+    - botnets
+    - cryptomining
+    - p2p
+students_class_hours:
+  time: "Mon-Fri 09:00-17:00"
+  allow_categories:
+    - education
+    - research
+    - reference
+    - lms
+  block_categories:
+    - social_media
+    - streaming
+    - gaming
+    - vpn_and_proxies
+students_off_hours:
+  time: "Mon-Fri 17:00-23:59, Sat-Sun 00:00-23:59"
+  allow_categories:
+    - social_media
+    - streaming
+  block_categories:
+    - p2p
+    - malware
+faculty:
+  allow_categories: ["*"]
+  throttle:
+    streaming_mbps: 4
+guests:
+  allow_ports: [80, 443]
+  block_lan: true
